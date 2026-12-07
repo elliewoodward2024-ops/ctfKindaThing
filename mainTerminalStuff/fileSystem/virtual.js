@@ -2,6 +2,7 @@ import { RootDirectory } from "./directories.js";
 import { getPath } from "./paths.js";
 import { makingMetadataCusWeCoolLikeThat } from "./metadata.js";
 
+
 export const fileSystem = RootDirectory;
 
 
@@ -66,7 +67,7 @@ export function createFile(path, content){
         name: fileName,
         type: "file",
         contents: content,
-        metadata: makingMetadataCusWeCoolLikeThat(content)
+        metadata: makingMetadataCusWeCoolLikeThat(content, "file")
     };
 
     if (parentPath === null){
@@ -88,7 +89,8 @@ export function createDir(path){
     const newDir = {
         name: DirName,
         type: "directory",
-        children: {}
+        children: {}, 
+        metadata: makingMetadataCusWeCoolLikeThat("", "directory")
     };
 
     const parentDirectory = getPath(parentPath);

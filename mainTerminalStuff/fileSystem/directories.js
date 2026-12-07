@@ -1,5 +1,5 @@
 import { makingMetadataCusWeCoolLikeThat } from "./metadata.js";
-const NA = undefined;
+const NA = "";
 
 export const RootDirectory = {
     name: "/",

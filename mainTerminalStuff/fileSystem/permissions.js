@@ -1,0 +1,62 @@
+
+
+export function convertPerms(perms){
+    const chars = [...perms];
+    let permissions = "";
+    let i = 0; 
+    
+    if (chars.length > 3 ) {
+        return false;
+    }
+    if (chars.length < 3 ) {
+        return false;
+    }
+    while (i<chars.length){
+
+        if (chars[i] < "0" || chars[i] > "7") {
+            return false;
+        }
+
+        if (chars[i] === "0"){
+            permissions+="---";
+        }
+        if (chars[i] === "1"){
+            permissions+="--x";
+        }
+        if (chars[i] === "2"){
+            permissions+="-w-";
+        }
+        if (chars[i] === "3"){
+            permissions+="-wx";
+        }
+        if (chars[i] === "4"){
+            permissions+="r--";
+        }
+        if (chars[i] === "5"){
+            permissions+="r-x";
+        }
+        if (chars[i] === "6"){
+            permissions+="rw-";
+        }
+        if (chars[i] === "7"){
+            permissions+="rwx";
+        }
+        if (chars[i] === "8"){
+            return false;
+        }
+        if (chars[i] === "9"){
+            return false;
+        } 
+        i++;    
+    }
+    return permissions;  
+}
+
+//ayyy love a good super chill for loop (aka something basic I don't have to pay attention when makingggggg)
+//looking at it now there was probs def a better way to do it but like... its fine, it works
+
+export function checkPerms(node, user, action){
+    
+
+
+}
