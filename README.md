@@ -4,13 +4,11 @@ The idea of this page was to create a selection of easy to hard challenges that 
 
 ## Demo Link
 
-https://elliewoodward2024-ops.github.io/CTF_Challenges/
+https://elliewoodward2024-ops.github.io/ctfKindaThing/
 
 ## Images
 
-![HomePage](ProgressPics/SecondFinal/homepage.png)
-![CryptoPage](ProgressPics/SecondFinal/cryptopage.png)
-![CryptoPage2](ProgressPics/SecondFinal/cryptochal.png)
+Not got yet
 
 ## Features
 
@@ -27,7 +25,7 @@ https://elliewoodward2024-ops.github.io/CTF_Challenges/
 
 1. You will need to Clone the repository:
    ```
-   git clone https://github.com/elliewoodward2024-ops/CTF_Challenges.git
+   git clone https://github.com/elliewoodward2024-ops/ctfKindaThing.git
    ```
 2. Open the project in your code editor such as VS Code.
 3. Open `index.html` in your browser.
