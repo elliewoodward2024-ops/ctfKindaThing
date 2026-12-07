@@ -6,11 +6,11 @@ const prompt = "visitor@TheNetwork:~$";
 import {getPath} from "../fileSystem/paths.js";
 import { listDir, readFile, getThingInfo, createFile, createDir, DeleteFile, DeleteDir, CopyFile, MoveFile } from "../fileSystem/virtual.js";
 import { RootDirectory } from "../fileSystem/directories.js";
-import { makingMetadataCusWeCoolLikeThat } from "../fileSystem/metadata.js";
-import { convertPerms } from "../fileSystem/permissions.js";
+import { makingMetadata } from "../fileSystem/metadata.js";
+import { convertPerms, checkPerms } from "../fileSystem/permissions.js";
 
-console.log(getThingInfo("/home/visitor/README.txt"));
-console.log(convertPerms("644"));
+
+
 
 
 
@@ -73,9 +73,7 @@ function creatingInputLineThing() {
             inputStuff.value = getNextCommand();
         }
 
-    });
-
-    
+    });  
 
 }
 creatingInputLineThing();

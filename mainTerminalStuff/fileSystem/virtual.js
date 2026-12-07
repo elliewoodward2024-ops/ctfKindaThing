@@ -1,6 +1,7 @@
 import { RootDirectory } from "./directories.js";
 import { getPath } from "./paths.js";
-import { makingMetadataCusWeCoolLikeThat } from "./metadata.js";
+import { makingMetadata } from "./metadata.js";
+import { checkPerms } from "./permissions.js";
 
 
 export const fileSystem = RootDirectory;
@@ -8,13 +9,25 @@ export const fileSystem = RootDirectory;
 
 export function readFile(path) {
 
+    const currentUser = {
+        name: "visitor",
+        groups: ["visitor"]
+    };
+
+    
+
     const pathToFile = getPath(path);
+    
 
     if (pathToFile === null){
         return null;
     };
 
     if (pathToFile.type === "directory"){
+        return null;
+    };
+
+    if (checkPerms(pathToFile, currentUser, "read") === false){
         return null;
     };
 
@@ -67,7 +80,7 @@ export function createFile(path, content){
         name: fileName,
         type: "file",
         contents: content,
-        metadata: makingMetadataCusWeCoolLikeThat(content, "file")
+        metadata: makingMetadata(content, "file")
     };
 
     if (parentPath === null){
@@ -75,6 +88,14 @@ export function createFile(path, content){
     };
 
     const parentDirectory = getPath(parentPath);
+    const currentUser = {
+        name: "visitor",
+        groups: ["visitor"]
+    };
+    //the theme I am using is making this so hard to read... but gotta commit to the bit.
+    if (checkPerms(parentDirectory, currentUser, "write") === false){
+        return null;
+    };
     parentDirectory.children[fileName] = newFile;
     return newFile;
     
@@ -90,7 +111,7 @@ export function createDir(path){
         name: DirName,
         type: "directory",
         children: {}, 
-        metadata: makingMetadataCusWeCoolLikeThat("", "directory")
+        metadata: makingMetadata("", "directory")
     };
 
     const parentDirectory = getPath(parentPath);
@@ -207,7 +228,7 @@ export function CopyFile(sourcePath, destinationPath){
         name: fileName,
         type: "file",
         contents: content,
-        metadata: makingMetadataCusWeCoolLikeThat(content)
+        metadata: makingMetadata(content)
     };
 
     if (parentDirectory.children[fileName] === "") {
@@ -266,7 +287,7 @@ export function MoveFile(sourcePath, destinationPath){
         name: fileName,
         type: "file",
         contents: content,
-        metadata: makingMetadataCusWeCoolLikeThat(content)
+        metadata: makingMetadata(content)
     };
     parentDirectory.children[fileName] = MovedFile;
     delete sourceParentDirectory.children[sourceFileName];

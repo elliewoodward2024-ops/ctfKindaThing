@@ -9,7 +9,7 @@
 //     modified: Date
 // };
 
-export function makingMetadataCusWeCoolLikeThat(content, type){
+export function makingMetadata(content, type){
     
     const now = new Date();
     const modified = now;
