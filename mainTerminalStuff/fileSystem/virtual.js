@@ -124,6 +124,14 @@ export function createDir(path){
     return null;
     }
 
+    const currentUser = {
+        name: "visitor",
+        groups: ["visitor"]
+    };
+    if (checkPerms(parentDirectory, currentUser, "write") === false){
+        return null;
+    };
+
     if (parentDirectory.children[DirName] === undefined){
         parentDirectory.children[DirName] = newDir;
         return newDir;
@@ -156,6 +164,13 @@ export function DeleteFile(path){
     if (parentDirectory.children[fileName].type !== "file") {
         return null;
     }
+    const currentUser = {
+        name: "visitor",
+        groups: ["visitor"]
+    };
+    if (checkPerms(parentDirectory, currentUser, "write") === false){
+        return null;
+    };
 
     delete parentDirectory.children[fileName];
     return true;
@@ -220,6 +235,18 @@ export function CopyFile(sourcePath, destinationPath){
     if (parentDirectory.type !== "directory") {
         return null;
     }
+
+    const currentUser = {
+        name: "visitor",
+        groups: ["visitor"]
+    };
+    if (checkPerms(sourceFileStuff, currentUser, "read") === false){
+        return null;
+    };
+
+    if (checkPerms(parentDirectory, currentUser, "write") === false){
+        return null;
+    };
 
     // its fineeeeeee, its all fine (it is in fact not fine)
     const content = sourceFileStuff.contents;
