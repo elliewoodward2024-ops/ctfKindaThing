@@ -122,3 +122,10 @@ flagChecker.addEventListener("keydown", function (event) {
 });
 
 
+const popupThing = document.getElementById('myFirstPopupPageThing');
+const open = document.getElementById('myFirstPopupPageThingBTN');
+
+
+open.addEventListener('click', () => {
+    document.getElementById('myFirstPopupPageThing').showModal()
+    });

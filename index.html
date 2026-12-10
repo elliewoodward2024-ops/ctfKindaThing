@@ -35,8 +35,56 @@
 
     <div class="topbar">
         <button id="menu-btn" class="menu-btn">&#9776; Open Menu</button>
-        <div class="pointContainerThing" style="transform: translateY(-10px);">
-            <p><img src="pics/green.PNG" class="shardImage">Shards Gained: <span id="pointCounter"></span> <button id="thing-button" class="menu-btn"> * </button></p>
+        <div class="pointContainerThing" style="transform: translateY(-5px);">
+            <p><img src="pics/green.PNG" class="shardImage">Shards Gained: <span class="pointCounter" style="padding-right: 10px;"></span><button id="myFirstPopupPageThingBTN" class="menu-btn" style="border: 1px solid;"> Progress </button></p>
+                        <dialog id="myFirstPopupPageThing" class="dialog2"> 
+                <span style="font-size: 25px;">Progress:</span><a href="#" onclick="popupThing.close();" class="close-btn8">&times;</a>
+                <p>Shards Gained: <span class="pointCounter"></span> / 2200</p>
+                <p>Security Clearance Level: <span style="font-style: italic;" id="nameTHing"></span></p>
+                <p>Secrets Unlocked:<span id="lockOne" style="padding-right: 50px;padding-left: 50px">?</span><span id="lockTwo" style="padding-right: 50px">?</span><span id="lockThree" style="padding-right: 50px">?</span></p>
+                    
+                <div class="thingContainer">
+
+                    <a href="webChal.html" class="challenge-card2">
+                        <div class="challenge-title2">WEB</div>
+                        <div class="challenge-info2">
+                            07 Challenges
+                        </div>
+                        <div class="progress-bar2">
+                        <div class="progress-fill2 web-progress2"></div>
+                        </div>
+                        <div class="web-progress-text" id="web-progress-text">
+                                0 / 7
+                        </div>
+                    </a>
+                    <!-- fun fact of the day, coded this while watching wednesday since why not-->
+                    <a href="crypChal.html" class="challenge-card2">
+                        <div class="challenge-title2">CRYPTO</div>
+                        <div class="challenge-info2">
+                            09 Challenges
+                        </div>
+                        <div class="progress-bar2">
+                        <div class="progress-fill2 crypto-progress2"></div>
+                        </div>
+                        <div class="crypto-progress-text" id="crypto-progress-text">
+                                0 / 9
+                        </div>
+                    </a>
+
+                    <a href="picChal.html" class="challenge-card2">
+                        <div class="challenge-title2">STEGO</div>
+                        <div class="challenge-info2">
+                            06 Challenges
+                        </div>
+                        <div class="progress-bar2">
+                        <div class="progress-fill2 stego-progress2"></div>
+                        </div>
+                        <div class="stego-progress-text" id="stego-progress">
+                                0 / 6
+                        </div>
+                    </a>
+                </div>
+            </dialog>
         </div>
     </div>
 

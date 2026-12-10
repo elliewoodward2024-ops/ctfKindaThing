@@ -310,6 +310,21 @@ export function MoveFile(sourcePath, destinationPath){
     }
     const content = sourceFileStuff.contents;
 
+    const currentUser = {
+        name: "visitor",
+        groups: ["visitor"]
+    };
+
+    if (checkPerms(sourceFileStuff, currentUser, "read") === false){
+        return null;
+    };
+    if (checkPerms(sourceParentDirectory, currentUser, "write") === false){
+        return null;
+    };
+
+    if (checkPerms(parentDirectory, currentUser, "write") === false){
+        return null;
+    };
     const MovedFile = {
         name: fileName,
         type: "file",
@@ -326,3 +341,27 @@ export function MoveFile(sourcePath, destinationPath){
 
 //dying - RAHHHHHHHH WHY DID I DO THIS TO MYSELF RAHHHHHHHHH
 
+
+
+export function listDir(path){
+    
+    const pathParts = path.split("/");
+    const DirName = pathParts.pop();
+    const parentPath = pathParts.join("/") || "/";
+    const parentDirectory = getPath(parentPath);
+
+    if (parentPath === null){
+        return null;
+    }
+
+    if (parentDirectory.type !== "directory") {
+        return null;
+    }
+
+    if (parentDirectory.children[DirName].type){}
+    
+//do i wanna finish this no no i don't
+}
+
+
+//rahhhhhhh

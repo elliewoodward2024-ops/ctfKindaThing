@@ -115,3 +115,10 @@ flagChecker.addEventListener("keydown", function (event) {
 
 
 document.cookie = "6gzSdYcO18dknH834YRgjQlVa8m1WRlf7Y0zp09teGqD84d6nAHe4MhKGjA9zxBiVXNmXhrC6cI2oEoz0V5Ic6H7EUAcEhuywuEHFRUIZcrRlgrmJovaxuNJQ93R0PPIQmfX1ng9ygAs8lZQ0n8Ww2BCIraOBNtWc2WEYV6Jxvtu8tu3Ciu3sTWnVHnIx1ZQCp5WfUJY0seQze5ORhlOjlkyGg15KCKeG17FU6zUetzjWTrwUAcC6UihMlwS8Jry4JG7K8fTuNyqMKcPsi6SDkJEn57cbFCcN4qnD1lywyWHEd7SoAgixkP9od3ENyAMJLh3U9CXFNb63IySKC3BHxUuQxHLupGHesisK5mVKcvfHkcDJ4V5RZEYZL4ICaXk7OhiiXJGR6w6ctf{Th3_c00k!3_m0^st3r}clgmMcEQnXRBbwM68ObCcabswuBv8pT874WkcGFqGMSQDKkSFVTU6jd6YOP4SZnDQEKNkpXQJWqI8qWHhVdcjcBcNBTcI2eE;";
+const popupThing = document.getElementById('myFirstPopupPageThing');
+const open = document.getElementById('myFirstPopupPageThingBTN');
+
+
+open.addEventListener('click', () => {
+    document.getElementById('myFirstPopupPageThing').showModal()
+    });

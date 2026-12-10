@@ -30,6 +30,7 @@ function completeFlag(flagID) {
     WebUnlocker();
     StegoUnlocker();
     pointtracker();
+    levelNameThing();
 }
 
 function isFlagFound(flagID) {
@@ -51,6 +52,7 @@ function resetProgress() {
     WebUnlocker();
     StegoUnlocker();
     pointtracker();
+    levelNameThing();
 
 }
 
@@ -146,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     WebUnlocker();
     StegoUnlocker();
     pointtracker();
+    levelNameThing();
 
     const resetButton = document.querySelector("#reset-progress");
 
@@ -234,23 +237,42 @@ function StegoUnlocker() {
     });
 
 }
-
 function pointtracker(){
     const foundFlags = getFoundFlags();
-    const foundFlagsAmount = foundFlags.length;
-    // console.log(foundFlagsAmount);
-    const amountOfPoints = foundFlagsAmount*100;
-    const pointerText = document.getElementById("pointCounter");
+    const amountOfPoints = foundFlags.length * 100;
 
+    document.querySelectorAll(".pointCounter").forEach(counter => {
+        counter.textContent = amountOfPoints;
+    });
 
+    return amountOfPoints;
+}
 
-    if (pointerText){
-        pointerText.textContent = amountOfPoints;
-        //console.log(amountOfPoints);
-        return amountOfPoints;
+function levelNameThing() {
+    const foundFlags = getFoundFlags();
+    const setName = document.getElementById("nameTHing");
+
+    if (pointtracker() >= 440){
+        return setName.textContent = "Baseline Vetting";
+
     }
 
-    //console.log(amountOfPoints);
-    return false;
+    if (pointtracker() >= 880){
+        return setName.textContent = "Negative Vetting 1";
+    }
+
+    if (pointtracker() >= 1320){
+        return setName.textContent = "Negative Vetting 2";
+    }
+
+    if (pointtracker() >= 1760){
+        return setName.textContent = "Positive Vetting";
+    }
+
+    if (pointtracker() >= 2200){
+        return setName.textContent = "Top Secret-Privileged Access";
+    } else {
+        return setName.textContent = "None";
+    }
 }
 

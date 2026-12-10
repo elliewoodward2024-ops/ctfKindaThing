@@ -1,4 +1,3 @@
-<code>
 <!doctype html>
 <html lang="en">
 
@@ -6,8 +5,8 @@
 <head>
 <title>Answers</title>
 <link rel="stylesheet" href="styles/style4.css">
-<script src="allJS/progress.js"></script>
-<script src="allJS/crypchal.js" defer></script>
+<script src="allJS/progress.js" defer></script>
+<script src="allJS/home.js" defer></script>
 
 <meta name="view-transition" content="same-origin">
 </head>
@@ -33,14 +32,61 @@
 
     <div class="topbar">
         <button id="menu-btn" class="menu-btn">&#9776; Open Menu</button>
-        <div class="pointContainerThing" style="transform: translateY(-10px);">
+        <div class="pointContainerThing" style="transform: translateY(-5px);">
             <!--Ok so gonna add each pic in here but don't have them rn since still trying 
             to do pixel art ok... first time-->
             
-            <p><img src="pics/purple.PNG" class="shardImage">Shards Gained: <span id="pointCounter"></span> <button id="thing-button" class="menu-btn"> * </button></p>
-        </div>
+            <p><img src="pics/purple.PNG" class="shardImage">Shards Gained: <span class="pointCounter" style="padding-right: 10px;"></span><button id="myFirstPopupPageThingBTN" class="menu-btn" style="border: 1px solid;"> Progress </button></p>
+                        <dialog id="myFirstPopupPageThing" class="dialog"> 
+                <span style="font-size: 25px;">Progress:</span><a href="#" onclick="popupThing.close();" class="close-btn8">&times;</a>
+                <p>Shards Gained: <span class="pointCounter"></span> / 2200</p>
+                <p>Security Clearance Level: <span style="font-style: italic;" id="nameTHing"></span></p>
+                <p>Secrets Unlocked:<span id="lockOne" style="padding-right: 50px;padding-left: 50px">?</span><span id="lockTwo" style="padding-right: 50px">?</span><span id="lockThree" style="padding-right: 50px">?</span></p>
+                    
+                <div class="thingContainer">
+                    <a href="webChal.html" class="challenge-card">
+                        <div class="challenge-title">WEB</div>
+                        <div class="challenge-info">
+                            07 Challenges
+                        </div>
+                        <div class="progress-bar">
+                        <div class="progress-fill web-progress"></div>
+                        </div>
+                        <div class="web-progress-text" id="web-progress-text">
+                                0 / 7
+                        </div>
+                    </a>
+                    <!-- fun fact of the day, coded this while watching wednesday since why not-->
+                    <a href="crypChal.html" class="challenge-card">
+                        <div class="challenge-title">CRYPTO</div>
+                        <div class="challenge-info">
+                            09 Challenges
+                        </div>
+                        <div class="progress-bar">
+                        <div class="progress-fill crypto-progress"></div>
+                        </div>
+                        <div class="crypto-progress-text" id="crypto-progress-text">
+                                0 / 9
+                        </div>
+                    </a>
+
+                    <a href="picChal.html" class="challenge-card">
+                        <div class="challenge-title">STEGO</div>
+                        <div class="challenge-info">
+                            06 Challenges
+                        </div>
+                        <div class="progress-bar">
+                        <div class="progress-fill stego-progress"></div>
+                        </div>
+                        <div class="stego-progress-text" id="stego-progress">
+                                0 / 6
+                        </div>
+                    </a>
+                </div>
+            </dialog>
         </div>
     </div>
+</div>
 
 
     <div class = "typewriter-container">
@@ -370,4 +416,4 @@
 </body>
 
 </html>
-</code>
+

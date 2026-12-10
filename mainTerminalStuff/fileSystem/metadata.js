@@ -46,7 +46,6 @@ export function makingMetadata(content, type){
         };
     }
 
-
-
 //My mod/thing of the coloured indenting is so freaking useful in this - great find   
 }
+
